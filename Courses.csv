@@ -1,0 +1,25 @@
+CourseID,CourseName,Platform,Category,TotalHours,Level,IsFree
+C01,Power BI Fundamentals,Microsoft Learn,Data Analytics,10,Beginner,Yes
+C02,Power BI Data Analyst (PL-300 Path),Microsoft Learn,Data Analytics,30,Intermediate,Yes
+C03,Data Visualization With Power BI,Great Learning,Data Analytics,3,Beginner,Yes
+C04,Power BI Basics (SkillUp),Simplilearn,Data Analytics,6,Beginner,Yes
+C05,Google Data Analytics Certificate,Coursera,Data Analytics,150,Beginner,No
+C06,SQL for Data Science,Coursera,Data Analytics,20,Beginner,No
+C07,Python for Everybody,Coursera,Programming,40,Beginner,No
+C08,Java Programming Masterclass,Udemy,Programming,60,Intermediate,No
+C09,Data Structures and Algorithms,NPTEL,Programming,45,Intermediate,Yes
+C10,C++ for Beginners,Great Learning,Programming,5,Beginner,Yes
+C11,The Complete Web Developer Bootcamp,Udemy,Web Development,55,Beginner,No
+C12,MERN Stack Essentials,Udemy,Web Development,35,Intermediate,No
+C13,Responsive Web Design,freeCodeCamp,Web Development,30,Beginner,Yes
+C14,JavaScript Algorithms and Data Structures,freeCodeCamp,Web Development,40,Intermediate,Yes
+C15,AWS Cloud Practitioner Essentials,AWS Skill Builder,Cloud,15,Beginner,Yes
+C16,Azure Fundamentals (AZ-900),Microsoft Learn,Cloud,12,Beginner,Yes
+C17,Machine Learning Specialization,Coursera,AI/ML,90,Intermediate,No
+C18,Introduction to Generative AI,Google Cloud Skills,AI/ML,4,Beginner,Yes
+C19,Deep Learning Basics,NPTEL,AI/ML,50,Advanced,Yes
+C20,Prompt Engineering for Developers,DeepLearning.AI,AI/ML,3,Beginner,Yes
+C21,Communication Skills for Engineers,NPTEL,Soft Skills,25,Beginner,Yes
+C22,Aptitude and Reasoning Prep,Udemy,Soft Skills,20,Beginner,No
+C23,Resume and Interview Skills,Great Learning,Soft Skills,4,Beginner,Yes
+C24,Git and GitHub Crash Course,freeCodeCamp,Programming,6,Beginner,Yes

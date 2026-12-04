@@ -1,0 +1,33 @@
+table Courses
+	column CourseID
+		dataType: string
+		sourceColumn: CourseID
+	column CourseName
+		dataType: string
+		sourceColumn: CourseName
+	column Platform
+		dataType: string
+		sourceColumn: Platform
+	column Category
+		dataType: string
+		sourceColumn: Category
+	column TotalHours
+		dataType: decimal
+		formatString: 0.0
+		sourceColumn: TotalHours
+	column Level
+		dataType: string
+		sourceColumn: Level
+	column IsFree
+		dataType: string
+		sourceColumn: IsFree
+
+	partition Courses = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\hrith\Downloads\datatabele\Courses.csv"),[Delimiter=",",Columns=7,Encoding=65001,QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers,{{"CourseID",type text},{"CourseName",type text},{"Platform",type text},{"Category",type text},{"TotalHours",type number},{"Level",type text},{"IsFree",type text}})
+				in
+				    Types

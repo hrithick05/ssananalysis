@@ -1,0 +1,72 @@
+Total Enrollments = COUNTROWS ( Enrollments )
+
+Active Learners = DISTINCTCOUNT ( Enrollments[LearnerID] )
+
+Completed Courses =
+CALCULATE (
+    COUNTROWS ( Enrollments ),
+    Enrollments[Status] = "Completed"
+)
+
+Completion Rate % =
+DIVIDE ( [Completed Courses], [Total Enrollments] )
+
+Dropout Rate % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( Enrollments ), Enrollments[Status] = "Dropped" ),
+    [Total Enrollments]
+)
+
+Certificates Earned =
+CALCULATE (
+    COUNTROWS ( Enrollments ),
+    Enrollments[CertificateEarned] = "Yes"
+)
+
+Total Study Hours = SUM ( StudyLog[HoursSpent] )
+
+Avg Hours per Learner =
+DIVIDE ( [Total Study Hours], [Active Learners] )
+
+Avg Rating = AVERAGE ( Enrollments[Rating] )
+
+Avg Days to Complete =
+AVERAGEX (
+    FILTER (
+        Enrollments,
+        Enrollments[Status] = "Completed"
+            && NOT ISBLANK ( Enrollments[CompletedDate] )
+    ),
+    DATEDIFF (
+        Enrollments[EnrollDate],
+        Enrollments[CompletedDate],
+        DAY
+    )
+)
+
+Hours YTD =
+CALCULATE (
+    [Total Study Hours],
+    DATESYTD ( 'Date'[Date] )
+)
+
+Hours Previous Month =
+CALCULATE (
+    [Total Study Hours],
+    DATEADD ( 'Date'[Date], -1, MONTH )
+)
+
+Hours MoM % =
+DIVIDE (
+    [Total Study Hours] - [Hours Previous Month],
+    [Hours Previous Month]
+)
+
+Free Course Share % =
+DIVIDE (
+    CALCULATE (
+        COUNTROWS ( Enrollments ),
+        Courses[IsFree] = "Yes"
+    ),
+    [Total Enrollments]
+)

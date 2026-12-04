@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Learning Progress Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">LT</div>
+        <div><strong>Learning</strong><span>Tracker</span></div>
+      </div>
+      <nav id="page-nav" aria-label="Dashboard pages">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">&#9638;</span>Overview</button>
+        <button class="nav-item" data-page="learners"><span class="nav-icon">&#9787;</span>Learner Progress</button>
+        <button class="nav-item" data-page="courses"><span class="nav-icon">&#9733;</span>Course Analysis</button>
+        <button class="nav-item" data-page="habits"><span class="nav-icon">&#9684;</span>Study Habits</button>
+      </nav>
+      <div class="sidebar-foot">Data refreshed 2026</div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="page-eyebrow">Executive dashboard</p>
+          <h1 id="page-title">Overview</h1>
+        </div>
+        <div class="filters">
+          <label>Department<select id="department-filter"><option value="">All departments</option></select></label>
+          <label>Year<select id="year-filter"><option value="">All years</option></select></label>
+          <label>Platform<select id="platform-filter"><option value="">All platforms</option></select></label>
+        </div>
+      </header>
+
+      <section class="page active" id="overview">
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="grid grid-2">
+          <article class="card"><div class="card-head"><h2>Enrollment status</h2></div><div class="chart-wrap"><canvas id="status-chart"></canvas></div></article>
+          <article class="card"><div class="card-head"><h2>Enrollments by category</h2></div><div class="chart-wrap"><canvas id="category-chart"></canvas></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="learners">
+        <div class="grid grid-2">
+          <article class="card wide-chart"><div class="card-head"><h2>Top 10 learners by study hours</h2></div><div class="chart-wrap"><canvas id="learner-hours-chart"></canvas></div></article>
+          <article class="card"><div class="card-head"><h2>Department completion rate</h2></div><div class="chart-wrap"><canvas id="department-chart"></canvas></div></article>
+        </div>
+        <article class="card table-card"><div class="card-head"><h2>Learner progress</h2><span id="learner-count"></span></div><div class="table-wrap"><table><thead><tr><th>Learner</th><th>Department</th><th>Year</th><th>Completed</th><th>Study hours</th><th>Avg. completion</th></tr></thead><tbody id="learner-table"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="courses">
+        <div class="grid grid-2">
+          <article class="card"><div class="card-head"><h2>Platform completion rate</h2></div><div class="chart-wrap"><canvas id="platform-chart"></canvas></div></article>
+          <article class="card"><div class="card-head"><h2>Course rating</h2></div><div class="chart-wrap"><canvas id="rating-chart"></canvas></div></article>
+        </div>
+        <div class="grid grid-2">
+          <article class="card"><div class="card-head"><h2>Free vs paid enrollments</h2></div><div class="chart-wrap"><canvas id="free-chart"></canvas></div></article>
+          <article class="card"><div class="card-head"><h2>Course workload vs dropout</h2></div><div class="chart-wrap"><canvas id="scatter-chart"></canvas></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="habits">
+        <div class="kpi-grid" id="habit-kpis"></div>
+        <div class="grid grid-2">
+          <article class="card wide-chart"><div class="card-head"><h2>Study hours by month</h2></div><div class="chart-wrap"><canvas id="month-chart"></canvas></div></article>
+          <article class="card"><div class="card-head"><h2>Hours by department</h2></div><div class="chart-wrap"><canvas id="hours-department-chart"></canvas></div></article>
+        </div>
+        <article class="card"><div class="card-head"><h2>Average days to complete by category</h2></div><div class="chart-wrap chart-short"><canvas id="category-days-chart"></canvas></div></article>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

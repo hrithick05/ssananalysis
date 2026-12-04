@@ -1,0 +1,15 @@
+{
+  "version": "0.1",
+  "connections": [
+    {
+      "details": {
+        "protocol": "file",
+        "address": {
+          "path": "C:\\Users\\hrith\\Downloads\\datatabele\\Enrollments.csv"
+        },
+        "authentication": null,
+        "query": null
+      }
+    }
+  ]
+}

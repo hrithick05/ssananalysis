@@ -1,0 +1,42 @@
+table Enrollments
+	column EnrollmentID
+		dataType: string
+		sourceColumn: EnrollmentID
+	column LearnerID
+		dataType: string
+		sourceColumn: LearnerID
+	column CourseID
+		dataType: string
+		sourceColumn: CourseID
+	column EnrollDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		sourceColumn: EnrollDate
+	column Status
+		dataType: string
+		sourceColumn: Status
+	column CompletionPct
+		dataType: decimal
+		formatString: 0.0
+		sourceColumn: CompletionPct
+	column CompletedDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		sourceColumn: CompletedDate
+	column CertificateEarned
+		dataType: string
+		sourceColumn: CertificateEarned
+	column Rating
+		dataType: decimal
+		formatString: 0.0
+		sourceColumn: Rating
+
+	partition Enrollments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\hrith\Downloads\datatabele\Enrollments.csv"),[Delimiter=",",Columns=9,Encoding=65001,QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers,{{"EnrollmentID",type text},{"LearnerID",type text},{"CourseID",type text},{"EnrollDate",type date},{"Status",type text},{"CompletionPct",type number},{"CompletedDate",type date},{"CertificateEarned",type text},{"Rating",type number}})
+				in
+				    Types

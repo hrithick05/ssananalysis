@@ -1,0 +1,24 @@
+table Learners
+	column LearnerID
+		dataType: string
+		sourceColumn: LearnerID
+	column LearnerName
+		dataType: string
+		sourceColumn: LearnerName
+	column Department
+		dataType: string
+		sourceColumn: Department
+	column Year
+		dataType: int64
+		formatString: 0
+		sourceColumn: Year
+
+	partition Learners = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\hrith\Downloads\datatabele\Learners.csv"),[Delimiter=",",Columns=4,Encoding=65001,QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers,{{"LearnerID",type text},{"LearnerName",type text},{"Department",type text},{"Year",Int64.Type}})
+				in
+				    Types

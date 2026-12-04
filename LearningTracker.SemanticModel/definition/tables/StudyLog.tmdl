@@ -1,0 +1,25 @@
+table StudyLog
+	column LogID
+		dataType: string
+		sourceColumn: LogID
+	column EnrollmentID
+		dataType: string
+		sourceColumn: EnrollmentID
+	column LogDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		sourceColumn: LogDate
+	column HoursSpent
+		dataType: decimal
+		formatString: 0.00
+		sourceColumn: HoursSpent
+
+	partition StudyLog = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\hrith\Downloads\datatabele\StudyLog.csv"),[Delimiter=",",Columns=4,Encoding=65001,QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers,{{"LogID",type text},{"EnrollmentID",type text},{"LogDate",type date},{"HoursSpent",type number}})
+				in
+				    Types
