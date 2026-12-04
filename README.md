@@ -2,6 +2,14 @@
 
 A four-page interactive learning analytics dashboard implemented from `BUILD_GUIDE.md`.
 
+## Live dashboard
+
+Once the GitHub Pages deployment workflow completes, open:
+
+https://hrithick05.github.io/ssananalysis/
+
+Every push to `main` redeploys the site automatically. The deployment includes only the website and its four CSV data files; Power BI and workbook files are not included in the Pages site.
+
 ## Run locally
 
 ```powershell
